@@ -1,1 +1,3 @@
 c138a22791156e26828ad404200bb8e19715c16a63064df06354c7fb19d33b38  certificates.tsv
+af5c2f44ea054f3c7ae86eefbd5cd5eda33ebd511fe088d6fdf9c02ea2c8ff0b  certificates.tsv.gz
+296190736ea4607a08f29afe2fcc497ae930be4f0442773fa739dbc9aa6560d3  lean-certificates.tar.gz

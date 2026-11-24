@@ -2,12 +2,6 @@ MIT License
 
 Copyright (c) 2026 Joel Cruz Cabrera
 
-This license covers the code of this repository: scripts/, tests/ and the hand-written Lean files
-lean/Witness.lean and lean-mathlib/Bridge.lean (except the definition `congruentNumber` in
-lean-mathlib/Bridge.lean, which is copied from google-deepmind/formal-conjectures under the Apache
-License 2.0). The certificates and the generated Lean files are data and are covered by
-LICENSE-DATA.md instead.
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

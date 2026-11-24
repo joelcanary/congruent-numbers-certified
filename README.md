@@ -52,7 +52,7 @@ The largest certificate has a hypotenuse numerator of 35,259 decimal digits (n =
 | `data/summary.json` | counts of the full run |
 | `data/lmfdb-sha256.txt` | the hashes of the two source files |
 | `scripts/` | download, build, check |
-| not in this repository | `certificates.tsv` (all 553,177, 1.26 GB) and its 111 Lean files; the commands below rebuild them, and `data/certificates-sha256.txt` has the hash of the first |
+| [release v1.0.0](https://github.com/joelcanary/congruent-numbers-certified/releases/tag/v1.0.0) | `certificates.tsv.gz` (all 553,177; 1.26 GB uncompressed), `lean-certificates.tar.gz` (the 111 Lean files) and the log of their check; hashes in `data/certificates-sha256.txt` |
 
 ## Reproduce
 
@@ -64,8 +64,8 @@ python scripts/make_lean.py out/certificates.tsv out/lean 5000
 sh scripts/check_lean.sh out/lean                        # one Lean process at a time; see check_lean.log
 ```
 
-Each Lean file takes seconds and stays under about 1.5 GB of memory. The Lean files of the full run take
-about 1.2 GB on disk, which is why they are not in this repository. Only the sample (*n ≤ 1000*) is.
+The release has the result of the second and fourth commands. Each Lean file takes seconds and stays under about 1.5 GB of memory. The Lean files of the full run take
+about 1.2 GB on disk, which is why they are in the release and not in the repository, which only has the sample (*n ≤ 1000*).
 
 ## Sources and licenses
 
@@ -74,8 +74,9 @@ about 1.2 GB on disk, which is why they are not in this repository. Only the sam
   certificates and the generated Lean files are derived from it and are released under CC BY-SA 4.0
   (`LICENSE-DATA.md`).
 * The definition `congruentNumber` in `lean-mathlib/Bridge.lean` and `Torsion.lean` is copied from
-  google-deepmind/formal-conjectures (Apache License 2.0).
-* Code: MIT (`LICENSE`). The Lean and Python code was written with Claude Code (Claude Opus 5.5).
+  google-deepmind/formal-conjectures (Apache License 2.0, `LICENSES/Apache-2.0.txt`).
+* Code: MIT (`LICENSE`): `scripts/`, `tests/` and the hand-written Lean files `lean/Witness.lean`,
+  `lean-mathlib/Bridge.lean` and `lean-mathlib/Torsion.lean`, except the definition `congruentNumber`. The Lean and Python code was written with Claude Code (Claude Opus 5.5).
 * Background: J. B. Tunnell, *A classical Diophantine problem and modular forms of weight 3/2*,
   Invent. Math. 72 (1983), 323–334, [doi:10.1007/BF01389327](https://doi.org/10.1007/BF01389327);
   N. Koblitz, *Introduction to Elliptic Curves and Modular Forms*, 2nd ed., Springer GTM 97 (1993),

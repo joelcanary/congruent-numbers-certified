@@ -1,0 +1,62 @@
+name: check
+
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Checker rejects bad certificates and accepts the sample
+        run: python -m unittest discover tests -v
+      - name: Sample certificates check
+        run: python scripts/check_certificates.py data/sample-certificates.tsv
+
+  lean-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Witness.lean (definition and three examples)
+        run: |
+          lean lean/Witness.lean | tee witness.out
+          test "$(grep -c 'does not depend on any axioms' witness.out)" = 3
+      - name: Regenerate the sample Lean file from the sample certificates and compare
+        run: |
+          python3 scripts/make_lean.py data/sample-certificates.tsv regen 100000
+          cmp regen/Part000.lean lean/sample/Part000.lean
+      - name: Sample Lean file, every theorem axiom-free
+        run: sh scripts/check_lean.sh lean/sample && cat check_lean.log
+
+  lean-mathlib:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lean-mathlib
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib and its cache
+        run: lake update && lake exe cache get
+      - name: Bridge to the rational definition
+        run: |
+          lake env lean Bridge.lean | tee bridge.out
+          grep -q "congruentNumber_of_isCongruent' depends on axioms: \[propext, Classical.choice, Quot.sound\]" bridge.out
+      - name: Torsion of the curves, and congruent iff positive rank
+        run: |
+          lake env lean Torsion.lean | tee torsion.out
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' torsion.out)" = 5
+          ! grep -q -E 'error|sorryAx' torsion.out
+      - name: Same definition block as lean/Witness.lean
+        run: |
+          d() { sed -n '/^-- BEGIN DEFINITION$/,/^-- END DEFINITION$/p' "$1"; }
+          test "$(d Bridge.lean)" = "$(d ../lean/Witness.lean)"

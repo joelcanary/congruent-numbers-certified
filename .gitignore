@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.lean.out
+check_lean.log
+lean-mathlib/.lake/
+lean-mathlib/lake-manifest.json
+lmfdb/
+out/
+._*
+.DS_Store

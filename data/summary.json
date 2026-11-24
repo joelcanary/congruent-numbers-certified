@@ -1,0 +1,13 @@
+{
+ "curves": 1000000,
+ "by_rank": {
+  "0": 446823,
+  "1": 497599,
+  "2": 53153,
+  "3": 2394,
+  "4": 31
+ },
+ "positive_rank": 553177,
+ "certificates": 553177,
+ "max_digits_hypotenuse_numerator": 35259
+}

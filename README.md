@@ -84,3 +84,6 @@ about 1.2 GB on disk, which is why they are in the release and not in the reposi
 * Related: 1 is not congruent was proved in Lean by others
   (see [formal-conjectures#7909](https://github.com/google-deepmind/formal-conjectures/pull/7909)). For certificates of
   rank ≥ r of an elliptic curve, see Bhavik Mehta's [EllipticCurveRank](https://github.com/b-mehta/EllipticCurveRank).
+* Next step: lower bounds for the rank (at least 2 for the 229 values of *n* ≤ 3000 of LMFDB rank at least 2, at least 3
+  for three of them), proved in Lean in [congruent-number-curves-lean](https://github.com/joelcanary/congruent-number-curves-lean),
+  registered in Palomar as [PALOMAR-2026-12-04-000045](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-04-000045).

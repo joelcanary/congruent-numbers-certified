@@ -81,6 +81,17 @@ about 1.2 GB on disk, which is why they are in the release and not in the reposi
   Invent. Math. 72 (1983), 323–334, [doi:10.1007/BF01389327](https://doi.org/10.1007/BF01389327);
   N. Koblitz, *Introduction to Elliptic Curves and Modular Forms*, 2nd ed., Springer GTM 97 (1993),
   [doi:10.1007/978-1-4612-0909-6](https://doi.org/10.1007/978-1-4612-0909-6).
+* Earlier lists: G. Kramarz, *All congruent numbers less than 2000*, Math. Ann. 273 (1986), 337–340,
+  [doi:10.1007/BF01451411](https://doi.org/10.1007/BF01451411); K. Noda and H. Wada, *All congruent numbers less than
+  10000*, Proc. Japan Acad. Ser. A 69 (1993), 175–178, [doi:10.3792/pjaa.69.175](https://doi.org/10.3792/pjaa.69.175);
+  F. R. Nemenzo, *All congruent numbers less than 40000*, Proc. Japan Acad. Ser. A 74 (1998), 29–31,
+  [doi:10.3792/pjaa.74.29](https://doi.org/10.3792/pjaa.74.29), who obtains all congruent numbers below 42553. Assuming
+  the Birch and Swinnerton-Dyer conjecture, W. B. Hart, G. Tornaría and M. Watkins, *Congruent number theta coefficients
+  to 10^12*, ANTS IX, LNCS 6197 (2010), 186–200,
+  [doi:10.1007/978-3-642-14518-6_17](https://doi.org/10.1007/978-3-642-14518-6_17), list them up to 10^12. Our list up
+  to 10^6 adds a checked triangle for each one, not new congruent numbers.
+* In Lean, the torsion of `E_n` was proved first, independently, by D. K. Angdinata in
+  [LeanBridge](https://github.com/CBirkbeck/LeanBridge) (`CongruentNumber/Torsion.lean`, 29 October 2026).
 * Related: 1 is not congruent was proved in Lean by others
   (see [formal-conjectures#7909](https://github.com/google-deepmind/formal-conjectures/pull/7909)). For certificates of
   rank ≥ r of an elliptic curve, see Bhavik Mehta's [EllipticCurveRank](https://github.com/b-mehta/EllipticCurveRank).
